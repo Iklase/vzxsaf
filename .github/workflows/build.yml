@@ -1,0 +1,23 @@
+name: Build EXE
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-python@v4
+      with:
+        python-version: '3.11'
+    - name: Install dependencies
+      run: pip install pyinstaller mss numpy pydirectinput keyboard
+    - name: Build EXE
+      run: pyinstaller --onefile --noconsole --name "HPBot" main.py
+    - name: Upload EXE
+      uses: actions/upload-artifact@v3
+      with:
+        name: HPBot-exe
+        path: dist/HPBot.exe
